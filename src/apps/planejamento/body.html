@@ -1,0 +1,75 @@
+<div class="pl"><div class="pl-top"><h1 class="pl-title">Bacia de Campos (TMA-ME)</h1><button type="button" id="clear" >LIMPAR</button></div>
+<div class="pl-main">
+<section>
+<div class="card">
+<h2>Voo</h2>
+<label>Aeródromo de partida<select id="dep"></select></label>
+<div class="row" id="boxout"><label><span id="lrwout">Pista</span><select id="rwout"></select></label><label>Portão de saída<select id="gout"></select></label></div>
+<div class="legend" id="noout" hidden>Fora da TMA-ME: não há pista nem portão a escolher.</div>
+<hr class="sep">
+<label>Unidade(s) marítima(s), na ordem de visita</label>
+<div id="ums"></div>
+<button id="addum" style="margin-top:6px">+ ADICIONAR POUSO</button>
+<hr class="sep">
+<label>Aeródromo de destino<select id="arr"></select></label>
+<div class="row" id="boxin"><label><span id="lrwin">Pista</span><select id="rwin"></select></label><label>Portão de chegada<select id="gin"></select></label></div>
+<div class="legend" id="noin" hidden>Fora da TMA-ME: não há pista nem portão a escolher.</div>
+<hr class="sep">
+<label>Condição
+<select id="mode"><option value="n">VFR normal</option><option value="d">VFR degradado (sem vigilância ou comunicação)</option></select></label>
+<label><input type="checkbox" id="sbd">UM na área SBD351 (Campos Norte): habilita WE072 no SBFS</label>
+</div>
+<div class="card">
+<div class="umhead"><h2>Adicionar unidade marítima</h2>
+<div class="ico-box"><button type="button" class="ico add" id="mAdd" title="Adicionar UM" aria-label="Adicionar UM"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" fill="none"/></svg></button>
+<button type="button" class="ico edit" id="mEdit" title="Editar UM" aria-label="Editar UM"><svg viewBox="0 0 24 24"><path d="M4 20l1.2-4.6L15.8 4.8a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8zM14 6.6l3.4 3.4" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/></svg></button>
+<button type="button" class="ico del" id="mDel" title="Excluir UM" aria-label="Excluir UM"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" fill="none"/></svg></button></div></div>
+<div id="umlistbox" hidden><div class="legend" id="lhint"></div><select id="umlist" aria-label="UM cadastradas"></select>
+<button type="button" id="restore" hidden style="margin-top:8px">Restaurar UM originais excluídas</button></div>
+<hr class="sep" id="usep" hidden>
+<div id="confirm" hidden></div>
+<div id="umform" hidden>
+<div class="legend" id="ftitle"></div>
+<label>Nome<input id="cn" placeholder="ex.: SONDA 1" maxlength="20"></label>
+<label>Tipo<select id="ctype"><option value="">Não informado</option><option value="q">Quadrada</option><option value="x">Fixa</option><option value="n">Navio</option><option value="f">FPSO</option></select></label>
+<label>Formato<select id="cfmt"><option value="dms" selected>DMS (graus, min, seg)</option><option value="dm">DM (graus, min decimais)</option><option value="dd">DD (graus decimais)</option></select></label>
+<label>Latitude</label><div class="coord" id="cla"></div>
+<label>Longitude</label><div class="coord" id="clo"></div>
+<div class="legend" id="cprev"></div>
+<div class="row" style="margin-top:8px"><button type="button" id="cadd">Salvar unidade</button><button type="button" id="ccancel">Cancelar</button></div>
+</div>
+<div class="legend" id="cmsg" role="status"></div>
+</div>
+<div class="card">
+<div class="umhead"><h2>Desempenho</h2><div class="unit" role="group" aria-label="Unidade do combustível"><button type="button" id="fuSw" role="switch" aria-checked="true" aria-label="Unidade do combustível"><span data-u="lb" class="on">lb</span><span data-u="kg">kg</span></button><input type="radio" name="fu" value="lb" checked hidden><input type="radio" name="fu" value="kg" hidden></div></div>
+
+<div class="row">
+<label>Velocidade (kt)<input id="spd" type="number" min="40" max="200" value="135"></label>
+<label>Consumo (<span class="u">lb</span>/h)<input id="ff" type="number" min="0" value="1000"></label>
+</div>
+<details><summary>Vento, táxi, solo e reserva</summary>
+<div class="row">
+<label>Vento de (°)<input id="wd" type="text" inputmode="numeric" maxlength="3" pattern="[0-9]*" autocomplete="off" value="0"></label>
+<label>Vento (kt)<input id="ws" type="number" min="0" value="0"></label>
+<label>Táxi (<span class="u">lb</span>)<input id="taxi" type="number" min="0" value="0"></label>
+<label>Solo/UM (min)<input id="gnd" type="number" min="0" value="10"></label>
+<label>Cons. solo (<span class="u">lb</span>/h)<input id="gff" type="number" min="0" value="1000"></label>
+<label>Reserva (min)<input id="res" type="number" min="0" value="30"></label>
+</div></details>
+</div>
+</section>
+<section style="min-width:0">
+<div class="card">
+<h2>Dados do Voo</h2>
+<div class="stats" id="stats"></div>
+</div>
+<div class="card">
+<h2>Rota do voo</h2>
+<div id="mapbox"><svg id="map" role="img" aria-label="Carta da rota sobre a ARC Macaé"><g id="under"></g><g id="bg"><image id="chart"/></g><g id="over"></g></svg>
+<div class="zoom"><button id="zi" title="Aproximar">+</button><button id="zo" title="Afastar">−</button><button id="zf">Rota</button><button id="zt">Carta</button></div></div>
+<div class="legend"><span class="lg"><i style="border-color:#d0021b"></i>ida</span><span class="lg"><i style="border-color:#7b2cbf"></i>entre UM</span><span class="lg"><i style="border-color:#0b3ddb"></i>volta</span><br><span class="lg"><svg width="13" height="13" viewBox="-7 -7 14 14"><path d="M-5,-5H5V5H-5Z" fill="#c55a11" stroke="#000"/></svg>UM quadrada</span><span class="lg"><svg width="13" height="13" viewBox="-7 -7 14 14"><path d="M-6,-6H6V2H2V4H4L0,7L-4,4H-2V2H-6Z" fill="#70ad47" stroke="#000"/></svg>UM fixa</span><span class="lg"><svg width="13" height="13" viewBox="-7 -7 14 14"><path d="M-6,0L-3,-5H3L6,0L3,5H-3Z" fill="#ffff00" stroke="#000"/></svg>UM navio</span><span class="lg"><svg width="13" height="13" viewBox="-7 -7 14 14"><path d="M-6,0L-3,-5H3L6,0L3,5H-3Z" fill="#ff0000" stroke="#000"/></svg>UM FPSO</span><br>Fundo: ARC Macaé, 26 NOV 26 (AMDT 2612A1). Fora dela, o litoral é esquemático.</div>
+</div>
+<div class="card"><h2>Pernas</h2><div class="scroll"><table id="legs"></table></div><div id="warns"></div></div>
+<div class="card"><h2>Altitudes e ajuste de altímetro</h2><div id="alt"></div></div>
+</section>
+</div></div>
