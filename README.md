@@ -31,7 +31,7 @@ seguido de `python3 tools/build.py`.
 
 Mapa das chaves: `wat`, `rto` (Clear Area), `powercheck`, `dropdown`, `ndl`, `catb`,
 `limitacoes`, `roc`, `fuel` (Consumo), `hover` (Teto do Pairado), `abastecimento`, `conversor`,
-`pc2` (Performance Class 2), `planejamento` (Planejador Offshore · Bacia de Campos), `helideck` (Pouso - Limite de Peso · CAT A - Helideck Offshore), `vento` (Benefício de Vento).
+`planejamento` (Planejador Offshore · Bacia de Campos), `helideck` (Pouso - Limite de Peso · CAT A - Helideck Offshore), `vento` (Benefício de Vento).
 O app `rto` (botão CAT A) tem as abas CLEAR AREA / PC 1, HELIDECK OFFSHORE / PC 2 (`script-4.js`)
 e CAT A / PC 2. Esta última monta o módulo `catapc2` (sem botão no menu) num Shadow DOM próprio
 (`rto/script-5.js`): cópia independente do app PC2, com motor W.A.T próprio (`window.CATA_PC2_ENGINE`)
