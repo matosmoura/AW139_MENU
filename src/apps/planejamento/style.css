@@ -96,14 +96,15 @@
 
 /* combobox personalizada (igual à seleção de pista do RTO) */
 .pl .cs-wrap{ position:relative; margin-top:4px; }
-.pl #dep,.pl #arr{ display:none; }
-.pl .cs-btn{ display:block; width:100%; min-height:40px; margin:0; padding:9px 28px 9px 8px; text-align:left; font-size:14px; font-weight:600; letter-spacing:0; white-space:nowrap; overflow:hidden; text-overflow:clip; color:#c8d8e8; border:1px solid #0a111c; border-top-color:#000; border-bottom-color:#2b4a6b; border-radius:8px; background-color:#0a111c; background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'><path fill='%238fa6bd' d='M1 1l5 5 5-5'/></svg>"),linear-gradient(180deg,#070d16 0%,#0e1a2a 100%); background-repeat:no-repeat; background-size:12px 8px,auto; background-position:right 9px center,0 0; box-shadow:inset 0 3px 6px rgba(0,0,0,.85), inset 0 -1px 0 rgba(255,255,255,.08), 0 1px 0 #fff, 0 2px 3px rgba(0,0,0,.25); text-shadow:none; text-transform:none; transform:none; }
+.pl select[data-cs]{ display:none; }
+.pl .um .cs-wrap{ margin-top:0; }
+.pl .cs-btn{ display:block; width:100%; min-height:40px; margin:0; padding:9px 28px 9px 8px; text-align:left; font-size:14px; font-weight:600; letter-spacing:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#c8d8e8; border:1px solid #0a111c; border-top-color:#000; border-bottom-color:#2b4a6b; border-radius:8px; background-color:#0a111c; background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'><path fill='%238fa6bd' d='M1 1l5 5 5-5'/></svg>"),linear-gradient(180deg,#070d16 0%,#0e1a2a 100%); background-repeat:no-repeat; background-size:12px 8px,auto; background-position:right 9px center,0 0; box-shadow:inset 0 3px 6px rgba(0,0,0,.85), inset 0 -1px 0 rgba(255,255,255,.08), 0 1px 0 #fff, 0 2px 3px rgba(0,0,0,.25); text-shadow:none; text-transform:none; transform:none; }
 .pl .cs-btn:not(:disabled):active{ transform:none; box-shadow:inset 0 3px 6px rgba(0,0,0,.85), 0 1px 0 #fff; }
 .pl .cs-btn.state-empty{ color:#6f8296; }
 .pl .cs-list{ position:absolute; left:0; right:0; top:100%; margin-top:2px; z-index:60; max-height:260px; overflow-y:auto; overflow-x:hidden; background:#fff; border:1.5px solid #1f4d7c; border-radius:8px; box-shadow:0 10px 22px rgba(13,27,42,.28); display:none; text-transform:none; letter-spacing:0; }
 .pl .cs-list.open{ display:block; }
 .pl .cs-grp{ padding:6px 8px; font-size:10px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#eaf2fa; background:#1f4d7c; }
-.pl .cs-item{ padding:10px 8px; font-weight:600; white-space:nowrap; overflow:hidden; cursor:pointer; border-bottom:1px solid #e6e9ec; color:#13202b; }
+.pl .cs-item{ padding:10px 8px; font-weight:600; white-space:normal; overflow-wrap:anywhere; cursor:pointer; border-bottom:1px solid #e6e9ec; color:#13202b; }
 .pl .cs-item:last-child{ border-bottom:0; }
 .pl .cs-item.sel{ background:#e4ecf4; }
 .pl .cs-item:active{ background:#d3e0ee; }
