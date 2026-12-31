@@ -127,7 +127,7 @@ function build(){
 
 const num=id=>Math.max(0,parseFloat($(id).value)||0);
 const KG=.45359237;let unit="lb";
-const hm=h=>{const m=Math.round(h*60);return Math.floor(m/60)+"h"+String(m%60).padStart(2,"0")};
+const hm=h=>{const m=Math.round(h*60);return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
 // v está na unidade escolhida; mostra também a outra
 const both=v=>`${Math.round(v)} ${unit} <span>(${unit=="lb"?Math.round(v*KG)+" kg":Math.round(v/KG)+" lb"})</span>`;
 let R;
@@ -238,7 +238,10 @@ $("zt").onclick=()=>{fitTo(CORNERS);view.s*=1.17;draw()};
 for(const dir of ["out","in"])$("rw"+dir).onchange=e=>{const k=rwKey(gateAd(dir));rw[dir][k]=e.target.value;manual[dir]="";
  // a escolha da partida vale também para a chegada, que pode ser alterada depois
  if(dir=="out"){rw.in[k]=e.target.value;manual.in=""}update(true)};
-for(const id of ["dep","arr","mode","sbd"])$(id).onchange=()=>{manual={out:"",in:""};update(true)};
+let lastDep="";
+for(const id of ["dep","arr","mode","sbd"])$(id).onchange=()=>{manual={out:"",in:""};
+ if(id=="dep"){const d=$("dep").value;if(d&&(!$("arr").value||$("arr").value==lastDep))$("arr").value=d;lastDep=d}
+ update(true)};
 $("gout").onchange=e=>{manual.out=e.target.value;update()};$("gin").onchange=e=>{manual.in=e.target.value;update()};
 document.querySelectorAll("[name=fu]").forEach(r=>r.onchange=()=>{const k=r.value=="kg"?KG:1/KG;unit=r.value;
  for(const id of ["ff","taxi","gff"])if($(id).value!==""){const v=num(id)*k,r=Math.round(v);$(id).value=Math.abs(v-r)<.05?r:+v.toFixed(2)}
@@ -319,7 +322,7 @@ else window.addEventListener("resize",()=>draw())}
 document.querySelector("[name=fu][value=lb]").checked=true;
 $("ff").value=$("gff").value=1000;$("taxi").value=0;$("gnd").value=10;$("res").value=30;
 if(!umList().length){removed=[]}
-$("dep").value=$("arr").value="";
+$("dep").value=$("arr").value="";lastDep="";
 renderUMs();update(true);
 
 // botão LIMPAR: verde nos valores iniciais, vermelho quando algo foi preenchido ou alterado
