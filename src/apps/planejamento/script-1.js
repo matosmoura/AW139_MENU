@@ -63,7 +63,7 @@ const rwKey=ad=>ad=="SBME"?"SBME":"SBFS";
 const gateAd=dir=>{const ad=$(dir=="out"?"dep":"arr").value;if(!ad)return null;return AD[ad][3]?ad:$("mode").value=="d"?"SBME":null};
 function renderRwy(){for(const dir of ["out","in"]){const g=gateAd(dir);$("box"+dir).hidden=!g;$("no"+dir).hidden=!!g||!$(dir=="out"?"dep":"arr").value;if(!g)continue;
  const k=rwKey(g),own=$(dir=="out"?"dep":"arr").value;
- $("lrw"+dir).textContent=g!=own?"Pista SBME (via SBME)":g==k?"Pista "+k:"Pista de SBFS (referência)";
+ $("lrw"+dir).textContent=g!=own?"Pista SBME (via SBME)":g==k?"Pista "+k:"Pista SBFS (ref.)";
  $("rw"+dir).innerHTML=RWY[k].map(([v,t])=>`<option value="${v}">${t}</option>`).join("");$("rw"+dir).value=rw[dir][k]}}
 for(const id of ["dep","arr"])$(id).innerHTML=`<option value="">Selecione o aeródromo…</option>`+[[EN()?"Inside TMA-ME (with gates)":"Dentro da TMA-ME (com portões)",1],[EN()?"Outside TMA-ME":"Fora da TMA-ME",0]].map(([g,v])=>`<optgroup label="${g}">`+Object.entries(AD).filter(([,a])=>!!a[3]==!!v).map(([k,a])=>`<option value="${k}">${k} — ${a[0]}</option>`).join("")+"</optgroup>").join("");
 
