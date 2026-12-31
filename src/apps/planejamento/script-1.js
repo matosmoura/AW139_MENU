@@ -258,9 +258,9 @@ function split(v,f){v=Math.abs(v);
 const show=(v,f,h)=>split(v,f).map((x,i)=>x+UNITS[f][i]).join(" ")+" "+h;
 function fields(id,values,hemi){const a=AXES[id],ex=fmt=="dd"?[+(a.ex[0]+a.ex[1]/60+a.ex[2]/3600).toFixed(4)]:fmt=="dm"?[a.ex[0],a.ex[1]+a.ex[2]/60]:a.ex;
  const names=["graus","minutos","segundos"];
- $(id).innerHTML=UNITS[fmt].map((u,i)=>`<input inputmode="decimal" aria-label="${a.name}: ${names[i]}" placeholder="${ex[i]}" value="${values[i]??""}"><span>${u}</span>`).join("")+`<select aria-label="${a.name}: hemisfério">${a.h.map(h=>`<option ${h==hemi?"selected":""}>${h}</option>`).join("")}</select>`}
+ $(id).innerHTML=UNITS[fmt].map((u,i)=>`<input inputmode="decimal" aria-label="${a.name}: ${names[i]}" placeholder="${ex[i]}" value="${values[i]??""}"><span>${u}</span>`).join("")+`<span class="hemi" role="group" data-v="${hemi||a.h[0]}" aria-label="${a.name}: hemisfério">${a.h.map(h=>`<button type="button" data-h="${h}" aria-pressed="${h==(hemi||a.h[0])}" class="${h==(hemi||a.h[0])?"on":""}">${h}</button>`).join("")}</span>`}
 const raw=id=>[...$(id).querySelectorAll("input")].map(i=>i.value.trim().replace(",","."));
-const hemiOf=id=>$(id).querySelector("select").value;
+const hemiOf=id=>$(id).querySelector(".hemi").dataset.v;
 // campos -> graus decimais com sinal (S e W negativos); null se inválido
 function read(id,f){const p=raw(id),a=AXES[id];
  if(p[0]==="")return null;
@@ -275,7 +275,8 @@ fields("cla",[],"S");fields("clo",[],"W");
 $("cfmt").onchange=()=>{const next=$("cfmt").value;
  const keep=["cla","clo"].map(id=>{const v=read(id,fmt);return{id,v,h:hemiOf(id)}});
  fmt=next;setTimeout(()=>update());keep.forEach(k=>fields(k.id,k.v===null?[]:split(k.v,fmt),k.h));preview()};
-for(const id of ["cla","clo"]){$(id).oninput=preview;$(id).onchange=preview}
+for(const id of ["cla","clo"]){$(id).oninput=preview;$(id).onchange=preview;
+ $(id).onclick=e=>{const b=e.target.closest("button[data-h]");if(!b)return;const g=b.parentNode;g.dataset.v=b.dataset.h;g.querySelectorAll("button").forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)});preview()}}
 let umMode="",editing=null;
 const BTN={add:"mAdd",edit:"mEdit",del:"mDel"};
 function setMode(m){umMode=m;editing=null;$("cmsg").textContent="";
